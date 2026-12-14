@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natural Water | Recarga de Agua Potable y Botellones</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            aqua: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .water-mesh {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.20), transparent 40%),
+        radial-gradient(circle at 75% 82%, rgba(186, 230, 253, 0.45), transparent 45%),
+        linear-gradient(180deg, #f0f9ff 0%, #ffffff 55%, #e0f2fe 100%);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-950">
+
+  <!-- Barra Superior de Navegación / Menú Principal -->
+  <header id="menu-principal" class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Marca Natural Water con Gota SVG -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-md shadow-sky-200 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.25c-.45 0-.88.22-1.14.59C8.27 6.53 5.25 10.67 5.25 14.5a6.75 6.75 0 0 0 13.5 0c0-3.83-3.02-7.97-5.61-11.66a1.4 1.4 0 0 0-1.14-.59Z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-sky-950">
+              Natural Water
+            </span>
+            <span class="block text-[11px] sm:text-xs font-semibold text-sky-600">
+              Recarga y Botellones
+            </span>
+          </div>
+        </a>
+
+        <!-- Menú de Escritorio -->
+        <nav aria-label="Menú principal" class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
+          <a href="#inicio" class="hover:text-sky-600 transition-colors py-2">Inicio</a>
+          <a href="#promociones" class="hover:text-sky-600 transition-colors py-2">Promociones</a>
+          <a href="#servicios" class="hover:text-sky-600 transition-colors py-2">Servicios</a>
+          <a href="#contacto" class="hover:text-sky-600 transition-colors py-2">Contacto</a>
+        </nav>
+
+        <!-- Acción Rápida en Escritorio + Botón Menú Móvil -->
+        <div class="flex items-center gap-2.5">
+          <a
+            href="https://wa.me/584166857764?text=Hola%20Natural%20Water%2C%20quiero%20consultar%20sobre%20recarga%20y%20botellones%20de%20agua."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-xs sm:text-sm font-bold px-4 py-2.5 shadow-sm shadow-emerald-200 transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.82 14.02c-.24.68-1.41 1.3-1.94 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.41-5.21-4.62-.15-.21-1.24-1.65-1.24-3.15s.79-2.23 1.07-2.54c.28-.31.61-.39.81-.39.2 0 .41.01.59.01.19 0 .44-.07.69.53.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.21.76-.89.96-1.19.2-.3.41-.25.69-.15.28.1 1.78.84 2.09.99.31.15.51.23.59.36.08.13.08.76-.16 1.44Z"/>
+            </svg>
+            <span>04166857764</span>
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Abrir o cerrar menú principal"
+            class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-sky-900 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition"
+          >
+            <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-sky-100 bg-white px-4 pb-5 pt-3 space-y-2">
+      <a href="#inicio" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 transition">
+        Inicio
+      </a>
+      <a href="#promociones" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 transition">
+        Promociones
+      </a>
+      <a href="#servicios" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 transition">
+        Servicios
+      </a>
+      <a href="#contacto" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 transition">
+        Contacto (04166857764)
+      </a>
+      <div class="pt-2 grid grid-cols-2 gap-2.5">
+        <a
+          href="https://wa.me/584166857764?text=Hola%20Natural%20Water%2C%20quiero%20pedir%20agua%20potable."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold py-3 px-3 transition"
+        >
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sección Hero / Menú Destacado de Opciones de Natural Water -->
+  <section id="inicio" class="water-mesh relative overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-sky-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Columna Izquierda: Titular Principal y Menú de Acceso Rápido -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/90 border border-sky-200 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-sky-700 shadow-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 animate-pulse"></span>
+            <span>Natural Water · Recarga potable, limpieza y botellones</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-sky-950 leading-[1.06]">
+            NATURAL WATER: <span class="text-sky-600">RECARGA TU BOTELLÓN</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            En <strong class="text-sky-900">Natural Water</strong> te ofrecemos recarga de agua potable, limpieza de botellones, opciones de agua destilada y venta de botellones de 20 litros. Comunícate directamente al <strong class="text-sky-900">04166857764</strong>.
+          </p>
+
+          <!-- Botones de Acción Principales -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+            <a
+              href="https://wa.me/584166857764?text=Hola%20Natural%20Water%2C%20me%20interesa%20recargar%20mi%20botell%C3%B3n%20o%20ver%20promociones."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-bold text-base px-6 py-4 shadow-lg shadow-sky-200 transition transform active:scale-[0.99]"
+            >
+              <span>Pedir por WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="tel:04166857764"
+              class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white hover:bg-sky-50 text-sky-900 border-2 border-sky-200 font-bold text-base px-6 py-4 transition"
+            >
+              <span>Llamar al 04166857764</span>
+            </a>
+          </div>
+
+          <!-- Menú Principal de Secciones / Accesos Rápidos -->
+          <div class="pt-2">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-sky-700 mb-3">
+              Menú Principal de Servicios
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+              <a href="#promociones" class="group rounded-2xl bg-white/95 hover:bg-sky-600 border border-sky-200 p-3.5 transition shadow-xs">
+                <div class="text-xs font-extrabold text-sky-600 group-hover:text-sky-100">01 · OFERTA</div>
+                <div class="text-sm font-bold text-sky-950 group-hover:text-white mt-0.5">Botellón 20L $5</div>
+              </a>
+              <a href="#servicios" class="group rounded-2xl bg-white/95 hover:bg-sky-600 border border-sky-200 p-3.5 transition shadow-xs">
+                <div class="text-xs font-extrabold text-sky-600 group-hover:text-sky-100">02 · RECARGA</div>
+                <div class="text-sm font-bold text-sky-950 group-hover:text-white mt-0.5">Llenado Express</div>
+              </a>
+              <a href="#servicios" class="group rounded-2xl bg-white/95 hover:bg-sky-600 border border-sky-200 p-3.5 transition shadow-xs">
+                <div class="text-xs font-extrabold text-sky-600 group-hover:text-sky-100">03 · ASEO</div>
+                <div class="text-sm font-bold text-sky-950 group-hover:text-white mt-0.5">Limpieza Total</div>
+              </a>
+              <a href="#contacto" class="group rounded-2xl bg-white/95 hover:bg-sky-600 border border-sky-200 p-3.5 transition shadow-xs">
+                <div class="text-xs font-extrabold text-sky-600 group-hover:text-sky-100">04 · DIRECTO</div>
+                <div class="text-sm font-bold text-sky-950 group-hover:text-white mt-0.5">04166857764</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Composición Visual Inspirada en tus Imágenes -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl bg-gradient-to-br from-sky-700 via-sky-600 to-cyan-500 p-6 sm:p-8 text-white shadow-2xl shadow-sky-900/15 overflow-hidden">
+            <!-- Círculos decorativos de burbujas -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/15 blur-xl"></div>
+            <div class="absolute -bottom-12 -left-10 w-48 h-48 rounded-full bg-cyan-200/20 blur-xl"></div>
+
+            <div class="relative z-10 flex flex-col justify-between space-y-6">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center rounded-full bg-white/20 backdrop-blur-xs px-3 py-1 text-xs font-bold tracking-wide uppercase">
+                  Promoción Destacada
+                </span>
+                <span class="rounded-full bg-amber-300 text-sky-950 font-black text-xs px-3 py-1 shadow-xs">
+                  ¡GRAN PROMOCIÓN!
+                </span>
+              </div>
+
+              <!-- Ilustración Vectorial Limpia de Botellones de Agua y Gota Mascota -->
+              <div class="bg-white rounded-2xl p-4 sm:p-5 text-sky-950 shadow-inner">
+                <div class="grid grid-cols-12 items-center gap-3">
+                  <div class="col-span-7 flex flex-col items-center">
+                    <!-- Botellón 20L SVG -->
+                    <svg class="w-28 h-36 sm:w-32 sm:h-40 animate-float-slow" viewBox="0 0 140 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Botellón de agua purificada de 20 litros">
+                      <!-- Tapa -->
+                      <rect x="52" y="10" width="36" height="16" rx="4" fill="#0284c7"/>
+                      <rect x="48" y="24" width="44" height="8" rx="3" fill="#0369a1"/>
+                      <!-- Cuello -->
+                      <path d="M54 32H86L96 48H44L54 32Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+                      <!-- Cuerpo del botellón -->
+                      <rect x="24" y="48" width="92" height="118" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                      <!-- Nivel de agua -->
+                      <path d="M27 76C45 70 60 82 78 76C92 71 105 75 113 77V148C113 156.837 105.837 164 97 164H43C34.1634 164 27 156.837 27 148V76Z" fill="#38bdf8" fill-opacity="0.55"/>
+                      <!-- Etiqueta central -->
+                      <circle cx="70" cy="112" r="24" fill="#0284c7"/>
+                      <circle cx="70" cy="112" r="20" fill="#ffffff"/>
+                      <text x="70" y="109" text-anchor="middle" fill="#0369a1" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">NATURAL</text>
+                      <text x="70" y="119" text-anchor="middle" fill="#0ea5e9" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">WATER 20L</text>
+                      <!-- Brillo -->
+                      <path d="M36 62V142" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
+                  </div>
+
+                  <div class="col-span-5 flex flex-col items-center text-center">
+                    <!-- Personaje Gota Amigable SVG -->
+                    <svg class="w-24 h-28 sm:w-28 sm:h-32" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Gota de agua amigable">
+                      <path d="M60 10C60 10 22 56 22 86C22 107.539 39.0132 125 60 125C80.9868 125 98 107.539 98 86C98 56 60 10 60 10Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3.5"/>
+                      <ellipse cx="43" cy="64" rx="6" ry="14" transform="rotate(-18 43 64)" fill="#ffffff" opacity="0.6"/>
+                      <!-- Ojos -->
+                      <ellipse cx="48" cy="80" rx="6" ry="8" fill="#ffffff"/>
+                      <circle cx="49" cy="81" r="3.5" fill="#0c4a6e"/>
+                      <ellipse cx="72" cy="80" rx="6" ry="8" fill="#ffffff"/>
+                      <circle cx="71" cy="81" r="3.5" fill="#0c4a6e"/>
+                      <!-- Sonrisa -->
+                      <path d="M47 95C51 103 69 103 73 95" stroke="#0c4a6e" stroke-width="3.5" stroke-linecap="round"/>
+                      <!-- Pies -->
+                      <rect x="42" y="123" width="14" height="8" rx="4" fill="#10b981"/>
+                      <rect x="64" y="123" width="14" height="8" rx="4" fill="#10b981"/>
+                    </svg>
+                    <span class="mt-1 text-xs font-extrabold text-sky-800">¡Listo para recargar!</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Resumen de Oferta -->
+              <div class="flex items-end justify-between gap-4 border-t border-white/25 pt-4">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-sky-100 font-semibold">Botellones de 20 Litros</p>
+                  <p class="text-lg sm:text-xl font-extrabold text-white">¡Sin recarga o con recarga!</p>
+                </div>
+                <div class="text-right bg-white text-sky-950 rounded-2xl px-4 py-2 shadow-md">
+                  <span class="block text-[10px] font-bold uppercase text-sky-600">Desde</span>
+                  <span class="text-2xl sm:text-3xl font-black">$5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Promociones -->
+  <section id="promociones" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10 sm:mb-12">
+        <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-600">
+          Ofertas Especiales
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-sky-950 mt-1 tracking-tight">
+          Promociones en Botellones y Recargas
+        </h2>
+        <p class="text-slate-600 mt-2.5 text-base">
+          Aprovecha nuestras promociones pensadas para el consumo diario de tu casa, oficina o comercio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Tarjeta 1: Promoción Botellón 20L $5 -->
+        <article class="rounded-3xl border border-sky-100 bg-gradient-to-b from-sky-50/80 to-white p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-sky-300 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="rounded-full bg-sky-600 text-white text-xs font-bold px-3 py-1">
+                ¡Gran Promoción!
+              </span>
+              <span class="text-2xl font-black text-sky-700">$5</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-sky-950">
+              Botellones de 20 Litros
+            </h3>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+              Llévate tu botellón de 20 litros a precio promocional (consulta disponibilidad ¡sin recarga! o con recarga incluida).
+            </p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-700 font-medium">
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                <span>Capacidad estándar de 20 litros</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                <span>Ideal para dispensadores y hogares</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                <span>Ven y llévate el tuyo hoy mismo</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sky-100">
+            <a
+              href="https://wa.me/584166857764?text=Hola%20Natural%20Water%2C%20quiero%20consultar%20la%20promoci%C3%B3n%20de%20botellones%20de%2020%20litros%20de%20%245."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm py-3 px-4 transition"
+            >
+              Consultar Promoción
+            </a>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: Recarga Tu Botellón -->
+        <article class="rounded-3xl border-2 border-sky-500 bg-white p-6 sm:p-7 shadow-md hover:shadow-xl transition flex flex-col justify-between relative">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="rounded-full bg-cyan-100 text-sky-800 text-xs font-extrabold px-3 py-1">
+                Más Solicitado
+              </span>
+              <span class="text-xs font-bold uppercase text-sky-600">Agua Potable</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-sky-950">
+              Recarga Tu Botellón en Natural Water
+            </h3>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+              Trae tu botellón vacío y recárgalo con agua potable fresca y purificada, lista para el consumo diario.
+            </p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-700 font-medium">
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                <span>Llenado rápido y controlado</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                <span>Calidad y frescura garantizada</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                <span>Atención directa al 04166857764</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sky-100">
+            <a
+              href="https://wa.me/584166857764?text=Hola%20Natural%20Water%2C%20quiero%20hacer%20una%20recarga%20de%20botell%C3%B3n."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-bold text-sm py-3 px-4 transition"
+            >
+              Pedir Recarga por WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3: Combo Hogar y Negocio -->
+        <article class="rounded-3xl border border-sky-100 bg-gradient-to-b from-sky-50/80 to-white p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-sky-300 transition flex flex-col justify-between md:col-span-2 lg:col-span-1">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1">
+                Ahorro Continuo
+              </span>
+              <span class="text-xs font-bold uppercase text-sky-600">Familias y Locales</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-sky-950">
+              Abastecimiento de Botellones
+            </h3>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+              Ideal si necesitas varios botellones a la semana o buscas mantener stock constante con atención personalizada.
+            </p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-700 font-medium">
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Revisión y limpieza de botellones</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Precios accesibles y transparentes</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Respuesta rápida por teléfono o WhatsApp</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sky-100">
+            <a
+              href="tel:04166857764"
+              class="w-full inline-flex items-center justify-center rounded-xl bg-sky-900 hover:bg-sky-950 text-white font-bold text-sm py-3 px-4 transition"
+            >
+              Llamar para Cotizar
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Servicios -->
+  <section id="servicios" class="py-14 sm:py-20 bg-sky-50/70 border-y border-sky-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-600">
+          Calidad y Cuidado
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-sky-950 mt-1 tracking-tight">
+          Servicios de Natural Water
+        </h2>
+        <p class="text-slate-600 mt-2.5 text-base">
+          Servicio de llenado de agua potable, limpieza de botellones y venta de agua destilada/potable.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-white p-6 border border-sky-100 shadow-xs">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-black text-lg mb-4">
+            01
+          </div>
+          <h3 class="text-lg font-extrabold text-sky-950">Servicio de Llenado de Agua Potable</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Llenado preciso de botellones con agua potable fresca para el consumo diario en el hogar, oficina o comercio.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white p-6 border border-sky-100 shadow-xs">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-800 flex items-center justify-center font-black text-lg mb-4">
+            02
+          </div>
+          <h3 class="text-lg font-extrabold text-sky-950">Limpieza de Botellones</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Lavado e higienización del botellón para conservar la frescura y limpieza en cada recarga.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white p-6 border border-sky-100 shadow-xs sm:col-span-2 lg:col-span-1">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center font-black text-lg mb-4">
+            03
+          </div>
+          <h3 class="text-lg font-extrabold text-sky-950">Agua Destilada y Botellones 20L</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Botellones de 20 litros en promoción y opciones de agua destilada según lo que necesites.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Destacada de Contacto con el Número 04166857764 -->
+  <section id="contacto" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-sky-900 via-sky-800 to-blue-900 text-white p-7 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-cyan-400/15 blur-2xl"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div class="space-y-3">
+            <span class="inline-block rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-sky-100">
+              Natural Water · Atención Directa
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight">
+              Haz tu pedido o consulta hoy
+            </h2>
+            <p class="text-sky-100 text-base max-w-xl">
+              Escríbenos o llámanos directamente a Natural Water para confirmar promociones, limpieza de botellones y recargas.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href="tel:04166857764"
+                class="text-2xl sm:text-4xl font-black tracking-wider text-white hover:text-cyan-200 transition"
+              >
+                04166857764
+              </a>
+              <button
+                id="copy-phone-btn"
+                type="button"
+                class="rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 px-3.5 py-2 text-xs font-bold text-white transition cursor-pointer"
+              >
+                Copiar número
+              </button>
+            </div>
+            <p id="copy-feedback" class="text-xs font-semibold text-emerald-300 h-4"></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3.5 shrink-0">
+            <a
+              href="https://wa.me/584166857764?text=Hola%20Natural%20Water%2C%20me%20comunico%20desde%20la%20p%C3%A1gina%20para%20consultar%20sobre%20recarga%20de%20botellones."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-base px-6 py-4 shadow-lg transition"
+            >
+              <span>Escribir por WhatsApp</span>
+            </a>
+            <a
+              href="tel:04166857764"
+              class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white hover:bg-sky-50 text-sky-950 font-extrabold text-base px-6 py-4 transition"
+            >
+              <span>Llamar al 04166857764</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de Página con Número 04166857764 -->
+  <footer class="bg-sky-950 text-sky-100 border-t border-sky-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <p class="text-lg font-extrabold text-white">Natural Water</p>
+          <p class="text-sm text-sky-300 mt-1">
+            Recarga de agua potable, limpieza de botellones y promociones de 20 litros.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
+          <a href="#inicio" class="hover:text-white transition">Inicio</a>
+          <a href="#promociones" class="hover:text-white transition">Promociones</a>
+          <a href="#servicios" class="hover:text-white transition">Servicios</a>
+          <a href="tel:04166857764" class="rounded-full bg-sky-800 hover:bg-sky-700 text-white px-4 py-2 font-extrabold transition">
+            Tel: 04166857764
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-sky-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sky-400">
+        <span>© <span id="year"></span> Natural Water. Todos los derechos reservados.</span>
+        <span>Contacto directo: <strong class="text-sky-200">04166857764</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript para Menú Móvil, Copiar Teléfono y Año Actual -->
+  <script>
+    (function () {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+      const copyPhoneBtn = document.getElementById('copy-phone-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+      const yearEl = document.getElementById('year');
+
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      function toggleMobileMenu(forceState) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+        const nextOpen = typeof forceState === 'boolean' ? forceState : !isCurrentlyOpen;
+
+        mobileMenu.classList.toggle('hidden', !nextOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(nextOpen));
+
+        if (iconHamburger && iconClose) {
+          iconHamburger.classList.toggle('hidden', nextOpen);
+          iconClose.classList.toggle('hidden', !nextOpen);
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          toggleMobileMenu();
+        });
+      }
+
+      mobileNavLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggleMobileMenu(false);
+        });
+      });
+
+      if (copyPhoneBtn) {
+        copyPhoneBtn.addEventListener('click', function () {
+          const phoneNumber = '04166857764';
+          const tempInput = document.createElement('input');
+          tempInput.value = phoneNumber;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            if (copyFeedback) {
+              copyFeedback.textContent = 'Número 04166857764 copiado al portapapeles.';
+            }
+          } catch (err) {
+            if (copyFeedback) {
+              copyFeedback.textContent = 'Teléfono: 04166857764';
+            }
+          }
+          document.body.removeChild(tempInput);
+
+          setTimeout(function () {
+            if (copyFeedback) {
+              copyFeedback.textContent = '';
+            }
+          }, 3000);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
